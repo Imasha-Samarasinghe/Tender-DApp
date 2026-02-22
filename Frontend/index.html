@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TenderChain — Sign In</title>
+  <link rel="stylesheet" href="../Frontend/css/global.css"/>
+  <link rel="stylesheet" href="../Frontend/css/auth.css"/>
+</head>
+<body class="bg-grid">
+
+<div class="auth-page">
+  <div class="auth-container">
+
+    <!-- Logo -->
+    <div class="auth-logo">
+      <div class="logo-icon">⛓</div>
+      <div>
+        <div class="logo-text">Tender<span>Chain</span></div>
+        <div class="auth-tagline">Decentralized Procurement on Blockchain</div>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="auth-card">
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tabLogin"    onclick="switchTab('login')">Sign In</div>
+        <div class="auth-tab"        id="tabRegister" onclick="switchTab('register')">Register</div>
+      </div>
+
+      <!-- MetaMask Connect -->
+      <button class="metamask-btn" id="connectBtn" onclick="connectWallet()">
+        <svg class="metamask-logo" viewBox="0 0 318.6 318.6" xmlns="http://www.w3.org/2000/svg">
+          <polygon fill="#e17726" points="274.1,35.5 174.6,109.4 193,65.8"/>
+          <polygon fill="#e27625" points="44.4,35.5 143.1,110.1 125.6,65.8"/>
+          <polygon fill="#e27625" points="238.3,206.8 211.8,247.4 268.5,263 284.8,207.7"/>
+          <polygon fill="#e27625" points="33.9,207.7 50.1,263 106.8,247.4 80.3,206.8"/>
+          <polygon fill="#e27625" points="103.6,138.2 87.8,162.1 144.1,164.6 142.1,104.1"/>
+          <polygon fill="#e27625" points="214.9,138.2 175.9,103.4 174.6,164.6 230.8,162.1"/>
+          <polygon fill="#e27625" points="106.8,247.4 140.6,230.9 111.4,208.1"/>
+          <polygon fill="#e27625" points="177.9,230.9 211.8,247.4 207.1,208.1"/>
+        </svg>
+        Connect MetaMask Wallet
+      </button>
+
+      <!-- Connected wallet display -->
+      <div class="connected-wallet" id="connectedWallet">
+        <div class="cw-label">Connected</div>
+        <div class="cw-address" id="cwAddress">—</div>
+      </div>
+
+      <!-- LOGIN PANEL -->
+      <div class="auth-panel active" id="loginPanel">
+        <div class="auth-divider">verify your registration</div>
+        <button class="btn btn-primary btn-primary-full" id="loginBtn" onclick="handleLogin()">
+          Verify &amp; Sign In
+        </button>
+      </div>
+
+      <!-- REGISTER PANEL -->
+      <div class="auth-panel" id="registerPanel">
+        <div class="form-group">
+          <label class="form-label">Register As</label>
+          <select class="form-select" id="roleSelect">
+            <option value="bidder">👤 Bidder / Voter</option>
+            <option value="admin">⚡ Admin / Tender Creator</option>
+          </select>
+        </div>
+        <div class="auth-divider">your wallet is your identity</div>
+        <button class="btn btn-primary btn-primary-full" id="registerBtn" onclick="handleRegister()">
+          Register on Blockchain
+        </button>
+      </div>
+
+      <!-- Alert -->
+      <div class="alert" id="authAlert"></div>
+
+      <!-- Security note -->
+      <div class="security-note">
+        <span class="security-note-icon">🔒</span>
+        <span>No passwords needed. Your MetaMask wallet address is your on-chain identity. All actions are cryptographically signed.</span>
+      </div>
+    </div>
+
+    <div class="auth-footer">
+      Powered by Ethereum &amp; Solidity · Built with Remix IDE
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="../Frontend/js/utils.js"></script>
+<script src="../Frontend/js/auth.js"></script>
+</body>
+</html>

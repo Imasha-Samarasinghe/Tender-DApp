@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TenderChain — Admin Dashboard</title>
+  <link rel="stylesheet" href="../Frontend/css/global.css"/>
+  <link rel="stylesheet" href="../Frontend/css/admin.css"/>
+</head>
+<body class="bg-grid">
+
+<div class="layout">
+
+  <!-- ─────────── SIDEBAR ─────────── -->
+  <nav class="sidebar sidebar-admin">
+    <div class="sidebar-logo">
+      <div class="logo-icon">⛓</div>
+      <div class="logo-text">Tender<span>Chain</span></div>
+    </div>
+
+    <div class="sidebar-nav">
+      <div class="nav-label">Overview</div>
+      <a class="nav-item active" id="nav-overview"    onclick="showSection('overview')">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a class="nav-item" id="nav-all-tenders"        onclick="showSection('all-tenders')">
+        <span class="nav-icon">📋</span> All Tenders
+      </a>
+
+      <div class="nav-label">Admin Actions</div>
+      <a class="nav-item" id="nav-create"             onclick="showSection('create')">
+        <span class="nav-icon">✏️</span> Create Tender
+      </a>
+      <a class="nav-item" id="nav-assign"             onclick="showSection('assign')">
+        <span class="nav-icon">🏆</span> Assign Winner
+      </a>
+
+      <div class="nav-label">Reports</div>
+      <a class="nav-item" id="nav-results"            onclick="showSection('results')">
+        <span class="nav-icon">📜</span> Results
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="wallet-pill">
+        <div class="wallet-pill-label">🌐 Connected Wallet</div>
+        <div class="wallet-addr"    id="sidebarAddr">—</div>
+        <div class="wallet-balance" id="sidebarBalance">— ETH</div>
+        <div class="role-badge admin admin-badge-glow" id="sidebarRole">⚡ Admin</div>
+      </div>
+      <div class="net-indicator">
+        <span class="net-dot"></span>
+        <span id="sidebarNetwork">Sepolia Testnet</span>
+      </div>
+      <button class="btn-logout" onclick="logout()">⏏ Disconnect</button>
+    </div>
+  </nav>
+
+  <!-- ─────────── MAIN AREA ─────────── -->
+  <div class="main-area">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-title" id="topbarTitle">Admin Dashboard</div>
+      <div class="topbar-right">
+        <span class="topbar-addr" id="topbarAddr">—</span>
+        <button class="btn btn-cyan btn-sm" onclick="loadDashboard()">↻ Refresh</button>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- ═══ SECTION: OVERVIEW ═══ -->
+      <section class="admin-section" id="sec-overview">
+        <div class="page-header">
+          <div class="page-title">Overview</div>
+          <div class="page-subtitle">Your procurement system at a glance</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card c-cyan">
+            <div class="stat-icon">📋</div>
+            <div class="stat-value" id="statTotal">—</div>
+            <div class="stat-label">Total Tenders</div>
+          </div>
+          <div class="stat-card c-purple">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-value" id="statActive">—</div>
+            <div class="stat-label">Active</div>
+          </div>
+          <div class="stat-card c-amber">
+            <div class="stat-icon">🗳️</div>
+            <div class="stat-value" id="statVoting">—</div>
+            <div class="stat-label">Voting Phase</div>
+          </div>
+          <div class="stat-card c-green">
+            <div class="stat-icon">✅</div>
+            <div class="stat-value" id="statAssigned">—</div>
+            <div class="stat-label">Assigned</div>
+          </div>
+        </div>
+
+        <div class="flex gap-4" style="flex-wrap:wrap;">
+
+          <!-- Recent Tenders -->
+          <div style="flex:2;min-width:360px;">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div class="panel-title">📋 Recent Tenders</div>
+                <button class="btn btn-cyan btn-sm" onclick="showSection('all-tenders')">View All →</button>
+              </div>
+              <div class="table-wrap" style="margin-bottom:0;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th><th>Title</th><th>Budget</th><th>Deadline</th><th>Status</th><th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewTbody">
+                    <tr><td colspan="6"><div class="empty-state"><div class="empty-icon">⏳</div><p>Loading…</p></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity Feed -->
+          <div style="flex:1;min-width:240px;">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div class="panel-title">⚡ Activity</div>
+              </div>
+              <div class="activity-list" id="activityList">
+                <div class="empty-state"><div class="empty-icon">⏳</div><p>Loading…</p></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ═══ SECTION: ALL TENDERS ═══ -->
+      <section class="admin-section" id="sec-all-tenders" style="display:none;">
+        <div class="page-header">
+          <div class="page-title">All Tenders</div>
+          <div class="page-subtitle">Manage and monitor all procurement tenders</div>
+        </div>
+
+        <div class="filter-bar" style="display:flex;gap:.75rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+          <div class="search-input-wrap" style="flex:1;min-width:200px;position:relative;">
+            <span style="position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--muted);">🔍</span>
+            <input class="form-input" style="padding-left:2.4rem;" id="searchInput"
+                   placeholder="Search by title or ID…" oninput="filterAllTenders()"/>
+          </div>
+          <select class="form-select" style="width:180px;" id="statusFilter" onchange="filterAllTenders()">
+            <option value="">All Statuses</option>
+            <option value="active">Active</option>
+            <option value="voting">Voting</option>
+            <option value="completed">Completed</option>
+            <option value="assigned">Assigned</option>
+          </select>
+          <button class="btn btn-cyan" onclick="loadAllTenders()">↻ Refresh</button>
+          <button class="btn btn-primary" onclick="showSection('create')">+ Create New</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Title</th><th>Budget</th><th>Deadline</th><th>Bids</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="allTendersTbody">
+              <tr><td colspan="7"><div class="empty-state"><div class="empty-icon">⏳</div><p>Loading…</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══ SECTION: CREATE TENDER ═══ -->
+      <section class="admin-section create-tender-form" id="sec-create" style="display:none;">
+        <div class="page-header">
+          <div class="page-title">Create Tender</div>
+          <div class="page-subtitle">Publish a new procurement tender to the blockchain</div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title">📝 Tender Details</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tender Title *</label>
+            <input class="form-input" id="tTitle" placeholder="e.g. Road Construction – Northern Sector"/>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Description *
+              <span class="char-counter" id="descCounter">0/500</span>
+            </label>
+            <textarea class="form-textarea" id="tDesc" maxlength="500"
+              placeholder="Detailed description of the procurement requirements, deliverables, and scope of work…"></textarea>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Budget (ETH) *</label>
+              <input class="form-input" id="tBudget" type="number" step="0.001" min="0.001" placeholder="0.000"/>
+              <div class="budget-hint" id="budgetHint"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Submission Deadline *</label>
+              <input class="form-input" id="tDeadline" type="datetime-local"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Voting Duration (hours) *</label>
+              <input class="form-input" id="tVoteDuration" type="number" 
+                     min="1" value="24" placeholder="24"/>
+              <div class="budget-hint">How long voting stays open after bidding ends</div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <select class="form-select" id="tCategory">
+                <option value="infrastructure">🏗 Infrastructure</option>
+                <option value="technology">💻 Technology</option>
+                <option value="services">🛎 Services</option>
+                <option value="supplies">📦 Supplies</option>
+                <option value="construction">🔨 Construction</option>
+                <option value="other">📁 Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Max Bidders (optional)</label>
+              <input class="form-input" id="tMaxBidders" type="number" min="1" placeholder="Unlimited"/>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-primary-full" id="createBtn" onclick="createTender()">
+            ⛓ Publish Tender to Blockchain
+          </button>
+
+          <div class="alert" id="createAlert"></div>
+        </div>
+      </section>
+
+      <!-- ═══ SECTION: ASSIGN WINNER ═══ -->
+      <section class="admin-section" id="sec-assign" style="display:none;">
+        <div class="page-header">
+          <div class="page-title">Assign Winner</div>
+          <div class="page-subtitle">Finalize a tender by selecting the winning bid</div>
+        </div>
+
+        <div class="panel-card assign-card">
+          <div class="panel-header">
+            <div class="panel-title">🏆 Select Tender</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tender</label>
+            <select class="form-select" id="assignTenderSel" onchange="loadBidsForAssign()">
+              <option value="">— Choose a tender —</option>
+            </select>
+          </div>
+
+          <div id="assignBidsList" style="margin-bottom:1.25rem;"></div>
+
+          <div class="info-item" id="assignWinnerDisplay" style="display:none;margin-bottom:1.25rem;border-color:var(--accent3);">
+            <div class="info-item-label text-amber">Selected Winner</div>
+            <div class="info-item-value font-mono text-sm" id="assignWinnerAddr">—</div>
+          </div>
+
+          <button class="btn btn-amber btn-primary-full" id="assignBtn" onclick="assignWinner()" disabled>
+            🏆 Assign Winner
+          </button>
+
+          <div class="alert" id="assignAlert"></div>
+        </div>
+      </section>
+
+      <!-- ═══ SECTION: RESULTS ═══ -->
+      <section class="admin-section" id="sec-results" style="display:none;">
+        <div class="page-header">
+          <div class="page-title">Results</div>
+          <div class="page-subtitle">Completed and assigned tenders</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Title</th><th>Winner</th><th>Winning Bid</th><th>Votes</th><th>Deadline</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTbody">
+              <tr><td colspan="7"><div class="empty-state"><div class="empty-icon">⏳</div><p>Loading…</p></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div><!-- /page-content -->
+  </div><!-- /main-area -->
+</div><!-- /layout -->
+
+<!-- ═══ TENDER DETAIL MODAL ═══ -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="detailModalTitle">Tender Details</div>
+      <button class="modal-close-btn" onclick="closeModal('detailModal')">✕</button>
+    </div>
+    <div class="modal-body" id="detailModalBody"></div>
+  </div>
+</div>
+
+<!-- ═══ CONFIRM ASSIGN DIALOG ═══ -->
+<div class="confirm-dialog" id="confirmDialog">
+  <div class="confirm-box">
+    <div class="confirm-icon">🏆</div>
+    <div class="confirm-title">Confirm Assignment</div>
+    <div class="confirm-msg">
+      Assign winner <strong id="confirmWinnerAddr">—</strong>
+      for tender <strong id="confirmTenderId">—</strong>?
+      <br/><br/>This action is permanent and recorded on the blockchain.
+    </div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" onclick="cancelAssign()">Cancel</button>
+      <button class="btn btn-amber" onclick="confirmAssign()">Confirm & Assign</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="../Frontend/js/utils.js"></script>
+<script src="../Frontend/js/admin.js"></script>
+</body>
+</html>
