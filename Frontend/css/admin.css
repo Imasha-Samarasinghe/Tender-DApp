@@ -1,206 +1,258 @@
-/* ═══════════════════════════════════════════════════
-   TenderChain — Admin Dashboard Styles
-   css/admin.css
-═══════════════════════════════════════════════════ */
-
-/* Admin sidebar accent line */
 .sidebar-admin::after {
-    content: '';
-    position: absolute;
-    top: 0; bottom: 0; right: -1px;
-    width: 2px;
-    background: linear-gradient(180deg, transparent 10%, var(--accent3) 50%, transparent 90%);
-    pointer-events: none;
-  }
-  
-  /* Admin role highlight */
-  .admin-badge-glow {
-    box-shadow: 0 0 12px rgba(245,158,11,0.35);
-  }
-  
-  /* Create tender form — two-column accented */
-  .create-tender-form .panel-card {
-    border-top: 2px solid var(--accent3);
-  }
-  
-  /* Assign winner card */
-  .assign-card {
-    border-top: 2px solid var(--accent2);
-  }
-  
-  /* Winner highlight row */
-  .bid-card.rank-1 {
-    border-color: var(--accent3);
-    background: linear-gradient(135deg, var(--accent3-dim), rgba(245,158,11,0.04));
-  }
-  
-  .bid-card.rank-1 .bid-amount {
-    color: var(--accent3);
-  }
-  
-  /* Manage tender actions */
-  .action-row {
-    display: flex;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-  }
-  
-  /* Phase transition selector */
-  .phase-select-wrap {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 1.25rem;
-    margin-bottom: 1.25rem;
-  }
-  
-  .phase-select-label {
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    margin-bottom: 0.75rem;
-    display: block;
-  }
-  
-  /* Summary chips */
-  .summary-chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    margin-bottom: 1.5rem;
-  }
-  
-  .summary-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 0.4rem 1rem;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-dim);
-  }
-  
-  .summary-chip .chip-num {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1rem;
-  }
-  
-  .summary-chip.active   { border-color: rgba(0,229,255,0.3);   color: var(--accent); }
-  .summary-chip.voting   { border-color: rgba(124,58,237,0.3);  color: #a78bfa; }
-  .summary-chip.assigned { border-color: rgba(245,158,11,0.3);  color: var(--accent3); }
-  
-  /* Timeline / recent activity */
-  .activity-list { display: flex; flex-direction: column; gap: 0; }
-  
-  .activity-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-  }
-  
-  .activity-item:last-child { border-bottom: none; }
-  
-  .activity-dot {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    margin-top: 5px;
-    flex-shrink: 0;
-  }
-  
-  .activity-dot.cyan   { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
-  .activity-dot.purple { background: var(--accent2); box-shadow: 0 0 8px var(--accent2); }
-  .activity-dot.amber  { background: var(--accent3); box-shadow: 0 0 8px var(--accent3); }
-  .activity-dot.green  { background: var(--success); box-shadow: 0 0 8px var(--success); }
-  
-  .activity-body { flex: 1; min-width: 0; }
-  .activity-title { font-size: 0.875rem; font-weight: 600; margin-bottom: 2px; }
-  .activity-time  { font-size: 0.73rem; color: var(--muted); font-family: var(--font-mono); }
-  
-  /* Tender form character counter */
-  .char-counter {
-    float: right;
-    font-size: 0.72rem;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-  
-  /* Budget hint */
-  .budget-hint {
-    margin-top: 5px;
-    font-size: 0.73rem;
-    color: var(--muted);
-    font-family: var(--font-mono);
-  }
-  
-  /* Winning bid highlight in assign */
-  .winner-select-card {
-    border-color: var(--accent3) !important;
-    background: linear-gradient(135deg, var(--accent3-dim), rgba(245,158,11,0.04));
-    box-shadow: var(--shadow-glow-amber);
-  }
-  
-  /* Confirmation dialog overlay */
-  .confirm-dialog {
-    position: fixed;
-    inset: 0;
-    background: rgba(8,12,20,0.9);
-    backdrop-filter: blur(8px);
-    z-index: 2000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -1px;
+  width: 2px;
+  background: linear-gradient(180deg, transparent 10%, var(--accent3) 50%, transparent 90%);
+  pointer-events: none;
+}
+
+.admin-badge-glow {
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+}
+
+
+.create-tender-form .panel-card {
+  border-top: 2px solid var(--accent3);
+}
+
+.assign-card {
+  border-top: 2px solid var(--accent2);
+}
+
+
+.bid-card.rank-1 {
+  border-color: var(--accent3);
+  background: linear-gradient(135deg, var(--accent3-dim), rgba(245, 158, 11, 0.04));
+}
+
+.bid-card.rank-1 .bid-amount {
+  color: var(--accent3);
+}
+
+
+.action-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.phase-select-wrap {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.phase-select-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+
+.summary-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.summary-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0.4rem 1rem;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.summary-chip .chip-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.summary-chip.active {
+  border-color: rgba(0, 229, 255, 0.3);
+  color: var(--accent);
+}
+
+.summary-chip.voting {
+  border-color: rgba(124, 58, 237, 0.3);
+  color: #a78bfa;
+}
+
+.summary-chip.assigned {
+  border-color: rgba(245, 158, 11, 0.3);
+  color: var(--accent3);
+}
+
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.activity-dot.cyan {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.activity-dot.purple {
+  background: var(--accent2);
+  box-shadow: 0 0 8px var(--accent2);
+}
+
+.activity-dot.amber {
+  background: var(--accent3);
+  box-shadow: 0 0 8px var(--accent3);
+}
+
+.activity-dot.green {
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success);
+}
+
+.activity-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.activity-time {
+  font-size: 0.73rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+
+.char-counter {
+  float: right;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+
+.budget-hint {
+  margin-top: 5px;
+  font-size: 0.73rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+
+.winner-select-card {
+  border-color: var(--accent3) !important;
+  background: linear-gradient(135deg, var(--accent3-dim), rgba(245, 158, 11, 0.04));
+  box-shadow: var(--shadow-glow-amber);
+}
+
+
+.confirm-dialog {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 12, 20, 0.9);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.confirm-dialog.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.confirm-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent3);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  animation: scaleIn 0.25s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.93);
     opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s;
   }
-  
-  .confirm-dialog.open { opacity: 1; pointer-events: all; }
-  
-  .confirm-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--accent3);
-    border-radius: var(--radius-xl);
-    padding: 2rem;
-    max-width: 420px;
-    width: 100%;
-    text-align: center;
-    animation: scaleIn 0.25s ease;
+
+  to {
+    transform: scale(1);
+    opacity: 1;
   }
-  
-  @keyframes scaleIn {
-    from { transform: scale(0.93); opacity: 0; }
-    to   { transform: scale(1);    opacity: 1; }
-  }
-  
-  .confirm-icon { font-size: 2.5rem; margin-bottom: 1rem; }
-  
-  .confirm-title {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 800;
-    margin-bottom: 0.6rem;
-  }
-  
-  .confirm-msg {
-    font-size: 0.875rem;
-    color: var(--text-dim);
-    margin-bottom: 1.5rem;
-    line-height: 1.6;
-  }
-  
-  .confirm-actions {
-    display: flex;
-    gap: 0.75rem;
-    justify-content: center;
-  }
+}
+
+.confirm-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.confirm-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+}
+
+.confirm-msg {
+  font-size: 0.875rem;
+  color: var(--text-dim);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}

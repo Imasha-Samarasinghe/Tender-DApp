@@ -89,10 +89,10 @@ async function handleRegister() {
 }
 
 function redirectToDashboard() {
-  // All pages are in the same pages/ folder
+
   if (Session.isAdmin()) {
-    window.location.href = "./admin.html";   // ✅ same folder
+    window.location.href = "./admin.html";
   } else {
-    window.location.href = "./bidder.html";  // ✅ same folder
+    window.location.href = "./bidder.html";
   }
 }

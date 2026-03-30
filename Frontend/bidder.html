@@ -1,277 +1,395 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TenderChain — Bidder Dashboard</title>
-  <link rel="stylesheet" href="../css/global.css"/>
-  <link rel="stylesheet" href="../css/bidder.css"/>
+  <link rel="stylesheet" href="./css/global.css" />
+  <link rel="stylesheet" href="./css/bidder.css" />
 </head>
+
 <body class="bg-grid">
 
-<div class="layout">
+  <div class="layout">
 
-  <nav class="sidebar sidebar-bidder">
-    <div class="sidebar-logo">
-      <div class="logo-icon">⛓</div>
-      <div class="logo-text">Tender<span>Chain</span></div>
-    </div>
-    <div class="sidebar-nav">
-      <div class="nav-label">Overview</div>
-      <a class="nav-item active" id="nav-overview" onclick="showSection('overview')">
-        <span class="nav-icon">📊</span> Dashboard
-      </a>
-      <a class="nav-item" id="nav-browse" onclick="showSection('browse')">
-        <span class="nav-icon">🔍</span> Browse Tenders
-      </a>
-      <div class="nav-label">Bidder</div>
-      <a class="nav-item" id="nav-place-bid" onclick="showSection('place-bid')">
-        <span class="nav-icon">💰</span> Place Bid
-      </a>
-      <a class="nav-item" id="nav-my-bids" onclick="showSection('my-bids')">
-        <span class="nav-icon">📁</span> My Bids
-      </a>
-      <a class="nav-item" id="nav-vote" onclick="showSection('vote')">
-        <span class="nav-icon">🗳️</span> Vote
-      </a>
-      <div class="nav-label">History</div>
-      <a class="nav-item" id="nav-results" onclick="showSection('results')">
-        <span class="nav-icon">📜</span> Results
-      </a>
-    </div>
-    <div class="sidebar-footer">
-      <div class="wallet-pill">
-        <div class="wallet-pill-label">🌐 Connected Wallet</div>
-        <div class="wallet-addr"    id="sidebarAddr">—</div>
-        <div class="wallet-balance" id="sidebarBalance">— ETH</div>
-        <div class="role-badge bidder" id="sidebarRole">👤 Bidder</div>
+    <nav class="sidebar sidebar-bidder">
+      <div class="sidebar-logo">
+        <div class="logo-icon">⛓</div>
+        <div class="logo-text">Tender<span>Chain</span></div>
       </div>
-      <div class="net-indicator">
-        <span class="net-dot"></span>
-        <span id="sidebarNetwork">Sepolia Testnet</span>
+      <div class="sidebar-nav">
+        <div class="nav-label">Overview</div>
+        <a class="nav-item active" id="nav-overview" onclick="showSection('overview')">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a class="nav-item" id="nav-browse" onclick="showSection('browse')">
+          <span class="nav-icon">🔍</span> Browse Tenders
+        </a>
+        <div class="nav-label">Bidder</div>
+        <a class="nav-item" id="nav-place-bid" onclick="showSection('place-bid')">
+          <span class="nav-icon">💰</span> Place Bid
+        </a>
+        <a class="nav-item" id="nav-my-bids" onclick="showSection('my-bids')">
+          <span class="nav-icon">📁</span> My Bids
+        </a>
+        <a class="nav-item" id="nav-vote" onclick="showSection('vote')">
+          <span class="nav-icon">🗳️</span> Vote
+        </a>
+        <div class="nav-label">History</div>
+        <a class="nav-item" id="nav-results" onclick="showSection('results')">
+          <span class="nav-icon">📜</span> Results
+        </a>
       </div>
-      <button class="btn-logout" onclick="logout()">⏏ Disconnect</button>
-    </div>
-  </nav>
-
-  <div class="main-area">
-    <header class="topbar">
-      <div class="topbar-title">Bidder Dashboard</div>
-      <div class="topbar-right">
-        <span class="topbar-addr" id="topbarAddr">—</span>
-        <button class="btn btn-cyan btn-sm" onclick="loadBidderDashboard()">↻ Refresh</button>
+      <div class="sidebar-footer">
+        <div class="wallet-pill">
+          <div class="wallet-pill-label">🌐 Connected Wallet</div>
+          <div class="wallet-addr" id="sidebarAddr">—</div>
+          <div class="wallet-balance" id="sidebarBalance">— ETH</div>
+          <div class="role-badge bidder" id="sidebarRole">👤 Bidder</div>
+        </div>
+        <div class="net-indicator">
+          <span class="net-dot"></span>
+          <span id="sidebarNetwork">Sepolia Testnet</span>
+        </div>
+        <button class="btn-logout" onclick="logout()">⏏ Disconnect</button>
       </div>
-    </header>
+    </nav>
 
-    <div class="page-content">
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title">Bidder Dashboard</div>
+        <div class="topbar-right">
+          <span class="topbar-addr" id="topbarAddr">—</span>
+          <button class="btn btn-cyan btn-sm" onclick="loadBidderDashboard()">↻ Refresh</button>
+        </div>
+      </header>
 
-      <!-- OVERVIEW -->
-      <section class="bidder-section" id="sec-overview">
-        <div class="page-header">
-          <div class="page-title">Welcome back 👋</div>
-          <div class="page-subtitle">Browse active tenders and manage your bids</div>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-card c-cyan">
-            <div class="stat-icon">🔥</div>
-            <div class="stat-value" id="statActive">—</div>
-            <div class="stat-label">Active Tenders</div>
-          </div>
-          <div class="stat-card c-purple">
-            <div class="stat-icon">🗳️</div>
-            <div class="stat-value" id="statVoting">—</div>
-            <div class="stat-label">Voting Phase</div>
-          </div>
-          <div class="stat-card c-amber">
-            <div class="stat-icon">💼</div>
-            <div class="stat-value" id="statMyBids">—</div>
-            <div class="stat-label">My Bids</div>
-          </div>
-          <div class="stat-card c-green">
-            <div class="stat-icon">📋</div>
-            <div class="stat-value" id="statTotal">—</div>
-            <div class="stat-label">Total Tenders</div>
-          </div>
-        </div>
-        <div class="panel-card">
-          <div class="panel-header">
-            <div class="panel-title">🔥 Open for Action</div>
-            <button class="btn btn-cyan btn-sm" onclick="showSection('browse')">Browse All →</button>
-          </div>
-          <!-- ✅ Different ID from browse section -->
-          <div class="tender-grid" id="overviewCardGrid" style="margin-bottom:0;"></div>
-        </div>
-      </section>
+      <div class="page-content">
 
-      <!-- BROWSE -->
-      <section class="bidder-section" id="sec-browse" style="display:none;">
-        <div class="page-header">
-          <div class="page-title">Browse Tenders</div>
-          <div class="page-subtitle">Explore all procurement tenders on-chain</div>
-        </div>
-        <div class="filter-bar">
-          <div style="flex:1;min-width:200px;position:relative;">
-            <span style="position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--muted);">🔍</span>
-            <input class="form-input" style="padding-left:2.4rem;" id="browseSearch"
-                   placeholder="Search tenders…" oninput="applyBrowseFilters()"/>
-          </div>
-          <select class="form-select" style="width:165px;" id="browseStatus" onchange="applyBrowseFilters()">
-            <option value="">All Statuses</option>
-            <option value="active">Active</option>
-            <option value="voting">Voting</option>
-            <option value="completed">Completed</option>
-            <option value="assigned">Assigned</option>
-          </select>
-          <button class="btn btn-cyan" onclick="loadBrowse()">↻</button>
-          <div class="view-toggle">
-            <button class="view-toggle-btn active" id="view-grid"  onclick="setViewMode('grid')">⊞</button>
-            <button class="view-toggle-btn"        id="view-table" onclick="setViewMode('table')">≡</button>
-          </div>
-        </div>
-        <!-- ✅ Correct ID for browse grid -->
-        <div class="tender-grid" id="tenderCardGrid">
-          <div style="grid-column:1/-1">
-            <div class="empty-state"><div class="empty-icon">⏳</div><p>Loading tenders…</p></div>
-          </div>
-        </div>
-        <div class="table-wrap" id="tenderTableWrap" style="display:none;">
-          <table>
-            <thead>
-              <tr><th>ID</th><th>Title</th><th>Budget</th><th>Deadline</th><th>Bids</th><th>Status</th><th>Actions</th></tr>
-            </thead>
-            <tbody id="browseTbody"></tbody>
-          </table>
-        </div>
-      </section>
 
-      <!-- PLACE BID -->
-      <section class="bidder-section" id="sec-place-bid" style="display:none;">
-        <div class="page-header">
-          <div class="page-title">Place Bid</div>
-          <div class="page-subtitle">Submit your competitive bid on an active tender</div>
-        </div>
-        <div class="panel-card">
-          <div class="panel-header">
-            <div class="panel-title">💰 Your Bid</div>
+        <section class="bidder-section" id="sec-overview">
+          <div class="page-header">
+            <div class="page-title">Welcome back 👋</div>
+            <div class="page-subtitle">Browse active tenders and manage your bids</div>
           </div>
-          <div class="form-group">
-            <label class="form-label">Select Active Tender *</label>
-            <select class="form-select" id="bidTenderSel" onchange="onBidTenderChange()">
-              <option value="">— Choose an active tender —</option>
+          <div class="stats-grid">
+            <div class="stat-card c-cyan">
+              <div class="stat-icon">🔥</div>
+              <div class="stat-value" id="statActive">—</div>
+              <div class="stat-label">Active Tenders</div>
+            </div>
+            <div class="stat-card c-purple">
+              <div class="stat-icon">🗳️</div>
+              <div class="stat-value" id="statVoting">—</div>
+              <div class="stat-label">Voting Phase</div>
+            </div>
+            <div class="stat-card c-amber">
+              <div class="stat-icon">💼</div>
+              <div class="stat-value" id="statMyBids">—</div>
+              <div class="stat-label">My Bids</div>
+            </div>
+            <div class="stat-card c-green">
+              <div class="stat-icon">📋</div>
+              <div class="stat-value" id="statTotal">—</div>
+              <div class="stat-label">Total Tenders</div>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">🔥 Open for Action</div>
+              <button class="btn btn-cyan btn-sm" onclick="showSection('browse')">Browse All →</button>
+            </div>
+
+            <div class="tender-grid" id="overviewCardGrid" style="margin-bottom:0;"></div>
+          </div>
+        </section>
+
+
+        <section class="bidder-section" id="sec-browse" style="display:none;">
+          <div class="page-header">
+            <div class="page-title">Browse Tenders</div>
+            <div class="page-subtitle">Explore all procurement tenders on-chain</div>
+          </div>
+          <div class="filter-bar">
+            <div style="flex:1;min-width:200px;position:relative;">
+              <span
+                style="position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--muted);">🔍</span>
+              <input class="form-input" style="padding-left:2.4rem;" id="browseSearch" placeholder="Search tenders…"
+                oninput="applyBrowseFilters()" />
+            </div>
+            <select class="form-select" style="width:165px;" id="browseStatus" onchange="applyBrowseFilters()">
+              <option value="">All Statuses</option>
+              <option value="active">Active</option>
+              <option value="voting">Voting</option>
+              <option value="completed">Completed</option>
+              <option value="assigned">Assigned</option>
             </select>
-          </div>
-          <div class="tender-preview-box" id="bidTenderPreview">
-            <div class="tpb-row">
-              <span class="tpb-label">Budget</span>
-              <span class="tpb-val text-accent" id="prevBudget">—</span>
-            </div>
-            <div class="tpb-row">
-              <span class="tpb-label">Deadline</span>
-              <span class="tpb-val" id="prevDeadline">—</span>
-            </div>
-            <div class="tpb-row" style="flex-direction:column;align-items:flex-start;">
-              <span class="tpb-label" style="margin-bottom:5px;">Description</span>
-              <span class="tpb-val text-sm" id="prevDesc" style="text-align:left;max-width:100%;">—</span>
+            <button class="btn btn-cyan" onclick="loadBrowse()">↻</button>
+            <div class="view-toggle">
+              <button class="view-toggle-btn active" id="view-grid" onclick="setViewMode('grid')">⊞</button>
+              <button class="view-toggle-btn" id="view-table" onclick="setViewMode('table')">≡</button>
             </div>
           </div>
-          <div class="form-group">
-            <label class="form-label">Bid Amount (ETH) *</label>
-            <input class="form-input" id="bidAmount" type="number" step="0.001" min="0.001" placeholder="0.000"/>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Proposal / Notes</label>
-            <textarea class="form-textarea" id="bidNotes"
-              placeholder="Describe your approach, timeline, and competitive advantages…"></textarea>
-          </div>
-          <button class="btn btn-primary btn-primary-full" id="placeBidBtn" onclick="placeBid()">
-            📤 Submit Bid on Chain
-          </button>
-          <div class="alert" id="bidAlert"></div>
-        </div>
-      </section>
 
-      <!-- MY BIDS -->
-      <section class="bidder-section" id="sec-my-bids" style="display:none;">
-        <div class="page-header">
-          <div class="page-title">My Bids</div>
-          <div class="page-subtitle">Track all bids you've submitted</div>
-        </div>
-        <div class="panel-card">
-          <div class="panel-header">
-            <div class="panel-title">📁 Submitted Bids</div>
-            <button class="btn btn-cyan btn-sm" onclick="loadMyBids()">↻ Refresh</button>
+          <div class="tender-grid" id="tenderCardGrid">
+            <div style="grid-column:1/-1">
+              <div class="empty-state">
+                <div class="empty-icon">⏳</div>
+                <p>Loading tenders…</p>
+              </div>
+            </div>
           </div>
-          <div id="myBidsList">
-            <div class="empty-state"><div class="empty-icon">⏳</div><p>Loading your bids…</p></div>
+          <div class="table-wrap" id="tenderTableWrap" style="display:none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Budget</th>
+                  <th>Deadline</th>
+                  <th>Bids</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="browseTbody"></tbody>
+            </table>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- VOTE -->
-      <section class="bidder-section" id="sec-vote" style="display:none;">
-        <div class="page-header">
-          <div class="page-title">Vote on Bids</div>
-          <div class="page-subtitle">Support the best bid on tenders in the voting phase</div>
-        </div>
-        <div class="panel-card">
-          <div class="panel-header">
-            <div class="panel-title">🗳️ Cast Your Vote</div>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Select Tender (Voting Phase) *</label>
-            <select class="form-select" id="voteTenderSel" onchange="onVoteTenderChange()">
-              <option value="">— Choose a tender —</option>
-            </select>
-          </div>
-          <div id="voteablesList">
-            <div class="empty-state"><div class="empty-icon">🗳️</div><p>Select a voting-phase tender above</p></div>
-          </div>
-          <div class="vote-confirm-box" id="voteConfirmBox">
-            <div class="vcb-label">Voting for</div>
-            <div class="vcb-addr" id="vcbAddr">—</div>
-          </div>
-          <button class="btn btn-primary btn-primary-full" id="castVoteBtn" onclick="castVote()" disabled>
-            🗳️ Cast Vote
-          </button>
-          <div class="alert" id="voteAlert"></div>
-        </div>
-      </section>
 
-      <!-- RESULTS -->
-      <section class="bidder-section" id="sec-results" style="display:none;">
-        <div class="page-header">
-          <div class="page-title">Results</div>
-          <div class="page-subtitle">Completed tender results and winners</div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>ID</th><th>Title</th><th>Winner</th><th>Winning Bid</th><th>Votes</th><th>Status</th></tr>
-            </thead>
-            <tbody id="resultsTbody">
-              <tr><td colspan="6"><div class="empty-state"><div class="empty-icon">⏳</div><p>Loading…</p></div></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+        <section class="bidder-section" id="sec-place-bid" style="display:none;">
+          <div class="page-header">
+            <div class="page-title">Place Bid</div>
+            <div class="page-subtitle">Submit your competitive bid on an active tender</div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">💰 Your Bid</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Select Active Tender *</label>
+              <select class="form-select" id="bidTenderSel" onchange="onBidTenderChange()">
+                <option value="">— Choose an active tender —</option>
+              </select>
+            </div>
+            <div class="tender-preview-box" id="bidTenderPreview">
+              <div class="tpb-row">
+                <span class="tpb-label">Budget</span>
+                <span class="tpb-val text-accent" id="prevBudget">—</span>
+              </div>
+              <div class="tpb-row">
+                <span class="tpb-label">Deadline</span>
+                <span class="tpb-val" id="prevDeadline">—</span>
+              </div>
+              <div class="tpb-row" style="flex-direction:column;align-items:flex-start;">
+                <span class="tpb-label" style="margin-bottom:5px;">Description</span>
+                <span class="tpb-val text-sm" id="prevDesc" style="text-align:left;max-width:100%;">—</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Bid Amount (ETH) *</label>
+              <input class="form-input" id="bidAmount" type="number" step="0.001" min="0.001" placeholder="0.000" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Proposal / Notes</label>
+              <textarea class="form-textarea" id="bidNotes"
+                placeholder="Describe your approach, timeline, and competitive advantages…"></textarea>
+            </div>
+            <button class="btn btn-primary btn-primary-full" id="placeBidBtn" onclick="placeBid()">
+              📤 Submit Bid on Chain
+            </button>
+            <div class="alert" id="bidAlert"></div>
+          </div>
+        </section>
 
+
+        <section class="bidder-section" id="sec-my-bids" style="display:none;">
+          <div class="page-header">
+            <div class="page-title">My Bids</div>
+            <div class="page-subtitle">Track all bids you've submitted</div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">📁 Submitted Bids</div>
+              <button class="btn btn-cyan btn-sm" onclick="loadMyBids()">↻ Refresh</button>
+            </div>
+            <div id="myBidsList">
+              <div class="empty-state">
+                <div class="empty-icon">⏳</div>
+                <p>Loading your bids…</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <section class="bidder-section" id="sec-vote" style="display:none;">
+          <div class="page-header">
+            <div class="page-title">Vote on Bids</div>
+            <div class="page-subtitle">Support the best bid on tenders in the voting phase</div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title">🗳️ Cast Your Vote</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Select Tender (Voting Phase) *</label>
+              <select class="form-select" id="voteTenderSel" onchange="onVoteTenderChange()">
+                <option value="">— Choose a tender —</option>
+              </select>
+            </div>
+            <div id="voteablesList">
+              <div class="empty-state">
+                <div class="empty-icon">🗳️</div>
+                <p>Select a voting-phase tender above</p>
+              </div>
+            </div>
+            <div class="vote-confirm-box" id="voteConfirmBox">
+              <div class="vcb-label">Voting for</div>
+              <div class="vcb-addr" id="vcbAddr">—</div>
+            </div>
+            <button class="btn btn-primary btn-primary-full" id="castVoteBtn" onclick="castVote()" disabled>
+              🗳️ Cast Vote
+            </button>
+            <div class="alert" id="voteAlert"></div>
+          </div>
+        </section>
+
+
+        <section class="bidder-section" id="sec-results" style="display:none;">
+          <div class="page-header">
+            <div class="page-title">Results</div>
+            <div class="page-subtitle">Completed tender results and winners</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Winner</th>
+                  <th>Winning Bid</th>
+                  <th>Votes</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="resultsTbody">
+                <tr>
+                  <td colspan="6">
+                    <div class="empty-state">
+                      <div class="empty-icon">⏳</div>
+                      <p>Loading…</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
     </div>
   </div>
-</div>
 
-<div class="modal-overlay" id="tenderModal">
-  <div class="modal">
-    <div class="modal-head">
-      <div class="modal-title" id="tenderModalTitle">Tender Details</div>
-      <button class="modal-close-btn" onclick="closeModal('tenderModal')">✕</button>
+  <div class="modal-overlay" id="tenderModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="tenderModalTitle">Tender Details</div>
+        <button class="modal-close-btn" onclick="closeModal('tenderModal')">✕</button>
+      </div>
+      <div class="modal-body" id="tenderModalBody"></div>
     </div>
-    <div class="modal-body" id="tenderModalBody"></div>
   </div>
-</div>
 
-<div class="toast-container" id="toastContainer"></div>
+  <div class="toast-container" id="toastContainer"></div>
 
-<script src="../Frontend/js/utils.js"></script>
-<script src="../Frontend/js/bidder.js"></script>
+  <div id="debugPanel"
+    style="position:fixed;bottom:0;right:0;width:420px;max-height:320px;overflow-y:auto;background:#0d1117;border:1px solid #30363d;border-radius:8px 0 0 0;padding:12px;font-family:monospace;font-size:11px;color:#e6edf3;z-index:9999;">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+      <b style="color:#58a6ff;">🔍 Debug Console</b>
+      <div style="display:flex;gap:6px;">
+        <button onclick="runDebug()"
+          style="background:#238636;color:#fff;border:none;padding:2px 8px;border-radius:4px;cursor:pointer;font-size:10px;">Run</button>
+        <button onclick="document.getElementById('debugLog').innerHTML=''"
+          style="background:#21262d;color:#e6edf3;border:none;padding:2px 8px;border-radius:4px;cursor:pointer;font-size:10px;">Clear</button>
+        <button onclick="document.getElementById('debugPanel').style.display='none'"
+          style="background:#21262d;color:#e6edf3;border:none;padding:2px 8px;border-radius:4px;cursor:pointer;font-size:10px;">✕</button>
+      </div>
+    </div>
+    <div id="debugLog"></div>
+  </div>
+
+  <script>
+    function dbLog(msg, color) {
+      const d = document.getElementById('debugLog');
+      const t = document.createElement('div');
+      t.style.color = color || '#e6edf3';
+      t.style.marginBottom = '3px';
+      t.style.borderBottom = '1px solid #21262d';
+      t.style.paddingBottom = '3px';
+      t.textContent = new Date().toLocaleTimeString() + ' ' + msg;
+      d.prepend(t);
+    }
+
+    async function runDebug() {
+      dbLog('=== DEBUG START ===', '#58a6ff');
+      dbLog('Session account: ' + Session.account, '#79c0ff');
+      dbLog('Session role: ' + Session.role, '#79c0ff');
+      dbLog('Backend URL: ' + CONFIG.BACKEND_URL, '#79c0ff');
+
+
+      try {
+        dbLog('Fetching /tenders...', '#e3b341');
+        const r = await fetch(CONFIG.BACKEND_URL + '/tenders');
+        const d = await r.json();
+        dbLog('Tenders count: ' + (d.tenders || []).length, '#3fb950');
+        (d.tenders || []).forEach(t => {
+          dbLog('  #' + t.id + ' ' + t.title + ' status=' + t.status, '#8b949e');
+        });
+        const votingOnes = (d.tenders || []).filter(t => t.status === 'voting');
+        dbLog('Voting tenders: ' + votingOnes.length, votingOnes.length > 0 ? '#3fb950' : '#f85149');
+
+
+        if (votingOnes.length > 0) {
+          const tid = votingOnes[0].id;
+          dbLog('Fetching bids for tender #' + tid + '...', '#e3b341');
+          const br = await fetch(CONFIG.BACKEND_URL + '/tender/' + tid + '/bids');
+          const bd = await br.json();
+          dbLog('Bids count: ' + (bd.bids || []).length, (bd.bids || []).length > 0 ? '#3fb950' : '#f85149');
+          (bd.bids || []).forEach(b => {
+            dbLog('  bidder=' + b.bidder.slice(0, 10) + '... amount=' + b.amount + ' votes=' + b.votes, '#8b949e');
+          });
+
+
+          if (Session.account) {
+            dbLog('Checking has_voted...', '#e3b341');
+            const vr = await fetch(CONFIG.BACKEND_URL + '/has_voted?tender_id=' + tid + '&address=' + Session.account);
+            const vd = await vr.json();
+            dbLog('has_voted: ' + JSON.stringify(vd), '#3fb950');
+          }
+        } else {
+          dbLog('No voting-phase tenders found. Check deadlines.', '#f85149');
+          dbLog('Active tenders: ' + (d.tenders || []).filter(t => t.status === 'active').length, '#e3b341');
+          const now = Math.floor(Date.now() / 1000);
+          (d.tenders || []).forEach(t => {
+            dbLog('  #' + t.id + ' deadline=' + new Date(t.deadline * 1000).toLocaleString() + ' voteDeadline=' + new Date(t.voteDeadline * 1000).toLocaleString(), '#8b949e');
+          });
+        }
+      } catch (e) {
+        dbLog('ERROR: ' + e.message, '#f85149');
+      }
+      dbLog('=== DEBUG END ===', '#58a6ff');
+    }
+
+
+    window.addEventListener('load', () => setTimeout(runDebug, 1500));
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+  <script src="../Frontend/js/utils.js"></script>
+  <script src="../Frontend/js/bidder.js"></script>
 </body>
+
 </html>
